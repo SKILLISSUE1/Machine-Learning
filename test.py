@@ -9,7 +9,6 @@ df = pd.read_csv('dnetflix.csv', sep=';')
 df['date_added'] = pd.to_datetime(df['date_added'], errors='coerce')
 df['year_added'] = df['date_added'].dt.year
 
-# TANPA FILTER INDONESIA → GENERAL
 df_all = df.copy()
 
 # Hitung jumlah pertumbuhan konten per tahun
@@ -108,3 +107,29 @@ plt.ylabel("Jumlah Konten")
 plt.grid(True)
 plt.legend()
 plt.show()
+
+# ================================================
+# 6. EVALUASI MODEL (IN-SAMPLE ERROR)
+# ================================================
+
+def mae(actual, predicted):
+    return np.mean(np.abs(actual - predicted))
+
+def mse(actual, predicted):
+    return np.mean((actual - predicted) ** 2)
+
+def rmse(actual, predicted):
+    return np.sqrt(mse(actual, predicted))
+
+# Abaikan tahun pertama
+movie_mae = mae(movie_series[1:], movie_smoothed[1:])
+movie_mse = mse(movie_series[1:], movie_smoothed[1:])
+movie_rmse = rmse(movie_series[1:], movie_smoothed[1:])
+
+tv_mae = mae(tv_series[1:], tv_smoothed[1:])
+tv_mse = mse(tv_series[1:], tv_smoothed[1:])
+tv_rmse = rmse(tv_series[1:], tv_smoothed[1:])
+
+print("\n=== EVALUASI MODEL (IN-SAMPLE) ===")
+print(f"Movie  → MAE: {movie_mae}, MSE: {movie_mse}, RMSE: {movie_rmse}")
+print(f"TV Show→ MAE: {tv_mae}, MSE: {tv_mse}, RMSE: {tv_rmse}")
